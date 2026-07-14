@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>照片轉黑白 SVG｜3D列印體驗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">3D PRINTING EXPERIENCE</p>
+      <h1>照片轉黑白 SVG</h1>
+      <p>選擇手機照片，調整黑白效果，下載 SVG，或一鍵送到活動 Google Drive。</p>
+    </div>
+  </header>
+
+  <main class="wrap app-shell">
+    <section class="step-card">
+      <div class="step-title"><span>1</span><h2>選擇照片</h2></div>
+      <label class="upload-box" for="imageInput">
+        <strong>拍照或從相簿選擇</strong>
+        <small>支援 JPG、PNG、WEBP；建議主體清楚、背景單純</small>
+      </label>
+      <input id="imageInput" type="file" accept="image/*" capture="environment">
+      <p id="fileInfo" class="muted">尚未選擇照片</p>
+    </section>
+
+    <section class="step-card">
+      <div class="step-title"><span>2</span><h2>調整黑白效果</h2></div>
+      <div class="controls">
+        <label>
+          黑白門檻值
+          <output id="thresholdValue">145</output>
+          <input id="threshold" type="range" min="0" max="255" value="145">
+        </label>
+        <label>
+          SVG 精細度
+          <select id="resolution">
+            <option value="160">快速（160 px）</option>
+            <option value="240" selected>標準（240 px）</option>
+            <option value="320">精細（320 px）</option>
+          </select>
+        </label>
+        <label class="check-row">
+          <input id="invert" type="checkbox">
+          <span>黑白反轉</span>
+        </label>
+        <label class="check-row">
+          <input id="transparent" type="checkbox" checked>
+          <span>白色區域透明</span>
+        </label>
+      </div>
+
+      <div class="preview-grid">
+        <figure>
+          <figcaption>原始照片</figcaption>
+          <canvas id="originalCanvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>黑白預覽</figcaption>
+          <canvas id="bwCanvas"></canvas>
+        </figure>
+      </div>
+      <p class="hint">調整門檻值，讓主體呈現完整黑色輪廓；背景盡量保持白色。</p>
+    </section>
+
+    <section class="step-card">
+      <div class="step-title"><span>3</span><h2>命名與輸出</h2></div>
+      <label class="field">
+        作品名稱
+        <input id="filename" type="text" maxlength="60" placeholder="例如：王小明_恐龍吊牌">
+      </label>
+      <div class="button-grid">
+        <button id="downloadBtn" class="btn btn-secondary" disabled>下載 SVG</button>
+        <button id="uploadBtn" class="btn btn-primary" disabled>一鍵上傳 Google Drive</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">請先選擇照片。</div>
+    </section>
+
+    <section class="notice">
+      <h2>個資與照片提醒</h2>
+      <p>照片會先在裝置內轉換；按下「上傳」後，僅將產生的 SVG 檔送到活動資料夾。請勿上傳身分證、住址、電話或其他敏感資料。</p>
+    </section>
+  </main>
+
+  <form id="uploadForm" method="post" target="uploadFrame" hidden>
+    <input name="token" id="formToken">
+    <input name="filename" id="formFilename">
+    <textarea name="svg" id="formSvg"></textarea>
+  </form>
+  <iframe name="uploadFrame" id="uploadFrame" hidden></iframe>
+
+  <footer>
+    <div class="wrap">中臺科技大學｜3D列印創意體驗</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
